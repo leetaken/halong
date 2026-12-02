@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hạ Long – Cuộc phiêu lưu đến vùng đất Rồng thiêng</title>
+<style>
+:root{--ocean:#0b4f6c;--jade:#20b2aa;--sun:#ffc93c;--ink:#06283d}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#021824;overflow:hidden;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#fff}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:#06283d;border-radius:6px}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+.slide.active{opacity:1;visibility:visible}
+.bg{position:absolute;inset:0}.bg svg{width:100%;height:100%;display:block}
+.active .zoom{animation:zoom 14s ease-out forwards}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+.r{opacity:0;transform:translateY(26px)}
+.active .r{animation:in .8s var(--d,0s) cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+h1,h2{text-shadow:0 4px 18px rgba(0,30,50,.6)}
+h1{font-size:92px;letter-spacing:10px;line-height:1}
+.active h1.cine{animation:cine 2.4s .3s both}
+@keyframes cine{from{opacity:0;letter-spacing:40px;filter:blur(12px)}to{opacity:1;letter-spacing:10px;filter:none}}
+h2{font-size:46px;margin-bottom:14px}
+.sub{font-size:32px;color:var(--sun);letter-spacing:4px;font-weight:600;text-shadow:0 2px 10px #0008}
+.panel{position:absolute;background:rgba(6,40,61,.62);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:24px;padding:26px 32px}
+.panel li{list-style:none;font-size:28px;margin:12px 0;padding-left:44px;position:relative;line-height:1.25}
+.panel li:before{content:"⛵";position:absolute;left:0}
+.btn{cursor:pointer;border:0;font:700 26px inherit;font-family:inherit;color:var(--ink);background:linear-gradient(135deg,#ffe082,var(--sun));padding:16px 38px;border-radius:50px;box-shadow:0 8px 24px #0006;transition:.25s}
+.btn:hover{transform:scale(1.08) rotate(-1deg)}
+.center{position:absolute;left:0;right:0;text-align:center}
+.card{position:absolute;cursor:pointer;border-radius:26px;overflow:hidden;transition:.35s;box-shadow:0 12px 30px #0007;border:3px solid #fff8}
+.card:hover{transform:translateY(-12px) scale(1.04);border-color:var(--sun)}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:14px;background:linear-gradient(transparent,#021824cc);font-size:26px;font-weight:700;text-align:center}
+#modal{position:absolute;inset:0;background:#021824d9;display:none;z-index:50;align-items:center;justify-content:center;cursor:pointer}
+#modal.show{display:flex}
+#mbox{width:820px;text-align:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+#mbox .big{height:380px;border-radius:30px;overflow:hidden;border:4px solid var(--sun);display:flex;align-items:center;justify-content:center;font-size:170px}
+#mbox h3{font-size:42px;margin:18px 0 6px;color:var(--sun)}#mbox p{font-size:28px}
+#ui{position:absolute;bottom:0;left:0;right:0;height:56px;z-index:20;display:flex;align-items:center;gap:10px;padding:0 20px;background:linear-gradient(transparent,#021824aa)}
+#ui button{cursor:pointer;border:1px solid #fff5;background:#ffffff22;color:#fff;font-size:22px;border-radius:50%;width:42px;height:42px}
+#ui button:hover{background:var(--sun);color:var(--ink)}
+#bar{flex:1;height:8px;background:#ffffff33;border-radius:8px;overflow:hidden}#bar i{display:block;height:100%;width:10%;background:linear-gradient(90deg,var(--jade),var(--sun));transition:width .6s}
+#cnt{font-size:18px;min-width:56px;text-align:center}
+.tl{position:absolute;left:110px;right:110px;top:330px;height:8px;background:#ffffff66;border-radius:8px}
+.node{position:absolute;top:-34px;width:260px;margin-left:-130px;text-align:center}
+.node b{display:block;width:74px;height:74px;line-height:74px;margin:0 auto 14px;border-radius:50%;background:var(--sun);color:var(--ink);font-size:20px;box-shadow:0 0 0 10px #ffc93c44;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 22px #ffc93c11}}
+.node p{font-size:25px;background:#06283dbb;padding:12px 14px;border-radius:16px;line-height:1.3}
+.opt{display:block;width:100%;text-align:left;margin:12px 0;padding:16px 24px;font:600 28px inherit;font-family:inherit;color:#fff;background:#ffffff1f;border:2px solid #fff6;border-radius:18px;cursor:pointer;transition:.2s}
+.opt:hover{background:#ffffff40;transform:translateX(8px)}
+.opt.ok{background:#2e9e5b;border-color:#9dffc0;animation:bounce .6s}.opt.no{background:#c0392b;animation:shake .4s}
+@keyframes bounce{40%{transform:scale(1.07)}}@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.drift{animation:drift 40s linear infinite alternate}@keyframes drift{to{transform:translateX(160px)}}
+.wave{animation:wave 5s ease-in-out infinite alternate}@keyframes wave{to{transform:translateX(-40px)}}
+.beam{animation:beam 6s ease-in-out infinite alternate;transform-origin:640px 0}@keyframes beam{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.dive{animation:dive 12s ease-in forwards}@keyframes dive{from{transform:scale(1)}to{transform:scale(1.35)}}
+.pin{animation:pin 1.6s infinite}@keyframes pin{50%{r:22;opacity:.4}}
+.fly{transform-origin:76% 9%;animation:fly 3.4s 1.2s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes fly{to{transform:scale(2.3) translate(-4%,8%)}}
+.layer{transition:transform .25s ease-out}
+</style></head><body>
+<div id="stage">
+<div id="s1" class="slide"></div><div id="s2" class="slide"></div><div id="s3" class="slide"></div>
+<div id="s4" class="slide"></div><div id="s5" class="slide"></div><div id="s6" class="slide"></div>
+<div id="s7" class="slide"></div><div id="s8" class="slide"></div><div id="s9" class="slide"></div><div id="s10" class="slide"></div>
+<div id="modal"><div id="mbox"></div></div>
+<div id="ui"><button id="prev" title="Trước">◀</button><button id="next" title="Sau">▶</button><div id="bar"><i></i></div><span id="cnt">1/10</span><button id="snd" title="Âm thanh">🔊</button><button id="fs" title="Toàn màn hình">⛶</button></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ---------- Cảnh Hạ Long vẽ bằng SVG ---------- */
+function isl(seed,base,hmin,hmax,w){let r=seed;const R=()=>(r=(r*9301+49297)%233280)/233280;let d="M-60 "+base,x=-60;
+ while(x<1340){const cw=w*(.7+R()*.8),h=hmin+R()*(hmax-hmin);
+  d+=`L${x} ${base}C${x+cw*.1} ${base-h*.9} ${x+cw*.22} ${base-h} ${x+cw*.5} ${base-h}S${x+cw*.88} ${base-h*.7} ${x+cw} ${base}`;x+=cw*(.85+R()*.4);}
+ return d+`L1340 ${base}Z`}
+let uid=0;
+function scene(m){m=m||"day";const u=++uid,S=m=="sun";
+ const sky=S?["#2b2d6e","#e8567a","#ffb347"]:["#4fc3f7","#b3e5fc","#fff3c4"],sea=S?["#d9663d","#5b3f7a","#1c2b5a"]:["#38c9c0","#1491a8","#0b4f6c"];
+ const c1=S?"#8a6aa0":"#8ed3d6",c2=S?"#5d4a8a":"#43a7b0",c3=S?"#2f2b5c":"#1b6e7c";
+ const cl=(x,y,s)=>`<g class="drift" opacity=".85" transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#fff"/><ellipse cx="45" cy="-14" rx="50" ry="20" fill="#fff"/><ellipse cx="-40" cy="-12" rx="40" ry="16" fill="#fff"/></g>`;
+ return `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><defs>
+ <linearGradient id="a${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".6" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/></linearGradient>
+ <linearGradient id="b${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sea[0]}"/><stop offset=".5" stop-color="${sea[1]}"/><stop offset="1" stop-color="${sea[2]}"/></linearGradient>
+ <radialGradient id="c${u}"><stop offset="0" stop-color="#fff9d6"/><stop offset=".4" stop-color="#ffd54f"/><stop offset="1" stop-color="#ffd54f00"/></radialGradient></defs>
+ <rect width="1280" height="720" fill="url(#a${u})"/>
+ <circle cx="${S?640:960}" cy="${S?400:150}" r="170" fill="url(#c${u})"/><circle cx="${S?640:960}" cy="${S?400:150}" r="${S?60:46}" fill="#fff3b0"/>
+ <g class="layer" data-p="6">${cl(200,120,1)}${cl(700,70,.8)}${cl(1050,200,1.2)}</g>
+ <rect y="410" width="1280" height="310" fill="url(#b${u})"/>
+ <g class="layer" data-p="10"><path d="${isl(7,440,50,100,130)}" fill="${c1}" opacity=".9"/></g>
+ <g class="layer" data-p="20"><path d="${isl(21,500,80,160,170)}" fill="${c2}"/></g>
+ <g class="layer" data-p="36"><path d="${isl(5,575,110,230,230)}" fill="${c3}"/></g>
+ <g class="wave" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"><path d="M60 620q30-12 60 0t60 0M400 650q30-12 60 0t60 0M800 625q30-12 60 0t60 0M1050 680q30-12 60 0t60 0M220 690q30-12 60 0t60 0"/></g>
+ <g class="wave"><path d="M520 600l70 0-14 22h-42z" fill="#a8341f"/><path d="M555 600v-60l40 52z" fill="#fff"/></g></svg>`}
+const bg=(m,z)=>`<div class="bg ${z?'zoom':''}">${scene(m)}</div>`;
+const li=a=>"<ul>"+a.map((t,i)=>`<li class="r" style="--d:${.8+i*.5}s">${t}</li>`).join("")+"</ul>";
+/* ---------- Nội dung các slide ---------- */
+$("#s1").innerHTML=bg("day",1)+`<div class="center" style="top:150px"><h1 class="cine">HẠ LONG</h1><div class="sub r" style="--d:2s;margin-top:18px">VẺ ĐẸP KỲ DIỆU CỦA VIỆT NAM</div></div><div class="center" style="top:520px"><button class="btn r" style="--d:3s" onclick="startAudio();go(1)">▶ BẮT ĐẦU KHÁM PHÁ</button></div>`;
+const VN="M130 10L190 20L232 58L205 110L240 150L220 200L180 230L150 270L170 320L200 360L222 400L210 450L180 500L150 540L110 560L100 520L120 470L130 420L110 370L90 320L100 270L70 220L50 160L70 110L90 60Z";
+$("#s2").innerHTML=`<div class="bg" style="background:radial-gradient(circle at 70% 40%,#1491a8,#06283d)"></div>
+<div class="bg fly" style="left:40%"><svg viewBox="0 0 300 580" style="height:720px;width:100%"><path d="${VN}" fill="#26a69a" stroke="#fff" stroke-width="3"/><path d="${VN}" fill="#ffc93c22" transform="translate(4 6)"/><circle class="pin" cx="222" cy="56" r="12" fill="#ffc93c"/><circle cx="222" cy="56" r="6" fill="#e53935"/><text x="150" y="40" fill="#fff" font-size="13" font-weight="700">Quảng Ninh – Hạ Long</text></svg></div>
+<div class="r" style="--d:.2s;position:absolute;left:60px;top:70px"><h2>📍 HẠ LONG Ở ĐÂU?</h2></div>
+<div class="panel" style="left:60px;top:200px;width:560px">${li(["Thuộc tỉnh Quảng Ninh.","Nằm ở vùng Đông Bắc Việt Nam.","Là điểm đến nổi tiếng thế giới."])}</div>`;
+$("#s3").innerHTML=bg("day")+`<div class="panel" style="left:50px;top:40px;width:560px"><h2 class="r">🏝️ Thiên đường giữa biển khơi</h2>${li(["Hàng nghìn đảo đá lớn nhỏ.","Nước biển xanh biếc.","Cảnh quan thiên nhiên độc đáo."])}</div><div class="r" style="--d:2.5s;position:absolute;right:40px;bottom:80px;font-size:22px;background:#0006;padding:8px 18px;border-radius:20px">✨ Di chuyển chuột để thấy các đảo trôi theo từng lớp</div>`;
+const ISL=[["Hòn Trống Mái","Hai hòn đá đứng cạnh nhau như đôi gà trống và gà mái đang âu yếm.","🐓","<svg viewBox='0 0 200 150'><path d='M30 150C40 80 50 40 62 40S86 90 90 150zM100 150C108 100 120 60 132 62S160 110 170 150z' fill='#33706f'/></svg>"],
+["Hòn Đỉnh Hương","Hòn đảo nhỏ có hình chiếc lư hương khổng lồ nổi giữa mặt biển.","🏺","<svg viewBox='0 0 200 150'><path d='M70 150L80 70L60 60H140L120 70L130 150Z' fill='#33706f'/><path d='M100 55q-10-20 0-35' stroke='#ffc93c' stroke-width='6' fill='none'/></svg>"],
+["Hòn Chó Đá","Tảng đá giống chú chó đang ngồi nhìn ra xa canh giữ vịnh.","🐶","<svg viewBox='0 0 200 150'><path d='M40 150L50 90L70 60L62 35L80 45L95 40L120 70L160 90L170 150Z' fill='#33706f'/><circle cx='88' cy='58' r='4' fill='#fff'/></svg>"]];
+$("#s4").innerHTML=bg("day")+`<div class="r" style="position:absolute;left:0;right:0;top:34px;text-align:center"><h2>🔍 Những hòn đảo hình thù kỳ lạ</h2></div>`+ISL.map((d,i)=>`<div class="card r" style="--d:${.6+i*.5}s;left:${70+i*390}px;top:150px;width:350px;height:420px;background:linear-gradient(#81d4fa,#26c6da)" onclick="modal(${i},'isl')">${d[3].replace("<svg","<svg style='width:100%;margin-top:80px'")}<div class="cap">${d[0]}</div></div>`).join("")+`<div class="center r" style="--d:2.4s;bottom:80px;font-size:24px">👆 Nhấn vào từng hòn đảo để phóng to</div>`;
+$("#s5").innerHTML=`<div class="bg dive" style="background:radial-gradient(ellipse at 50% 30%,#2b5876,#0a1a2f 70%)"><svg viewBox="0 0 1280 720" style="width:100%;height:100%"><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7b0" stop-opacity=".7"/><stop offset="1" stop-color="#fff7b0" stop-opacity="0"/></linearGradient></defs>
+<g class="beam"><path d="M640 0L480 640H800z" fill="url(#bm)"/></g>
+<g fill="#6a8caf">${Array.from({length:16},(_,i)=>`<path d="M${i*85-20} 0h60L${i*85+10} ${90+(i*37)%140}z" opacity="${.5+(i%3)*.2}"/>`).join("")}</g>
+<g fill="#4a6a8f">${Array.from({length:14},(_,i)=>`<path d="M${i*96} 720h70L${i*96+35} ${560-(i*53)%120}z"/>`).join("")}</g>
+${Array.from({length:30},(_,i)=>`<circle cx="${(i*131)%1280}" cy="${(i*89)%600}" r="3" fill="#fff9c4"><animate attributeName="opacity" values="0;1;0" dur="${2+i%4}s" repeatCount="indefinite"/></circle>`).join("")}</svg></div>
+<div class="panel" style="left:50px;top:40px;width:600px"><h2 class="r">🕳️ Khám phá hang Sửng Sốt</h2>${li(["Một trong những hang động nổi tiếng ở Hạ Long.","Có nhiều nhũ đá và măng đá với hình thù độc đáo."])}</div>`;
+const EXP=[["Đi du thuyền","Ngồi trên du thuyền, ngắm những hòn đảo trôi qua thật thư thái.","🚢","#29b6f6,#0277bd"],["Chèo thuyền kayak","Tự tay chèo kayak len lỏi giữa các đảo đá và làn nước xanh ngọc.","🛶","#26c6da,#00838f"],["Khám phá hang động","Đi giữa muôn ngàn nhũ đá lung linh, huyền bí trong lòng núi.","🕳️","#5c6bc0,#1a237e"],["Ngắm hoàng hôn","Mặt trời lặn nhuộm vàng cả vịnh, đẹp như tranh vẽ.","🌅","#ff8a65,#6a1b9a"]];
+$("#s6").innerHTML=bg("day")+`<div class="r" style="position:absolute;left:0;right:0;top:30px;text-align:center"><h2>🎒 Những trải nghiệm tuyệt vời</h2></div>`+EXP.map((d,i)=>`<div class="card r" style="--d:${.5+i*.4}s;left:${50+i*300}px;top:140px;width:270px;height:440px;background:linear-gradient(${d[3]});font-size:110px;text-align:center;padding-top:110px" onclick="modal(${i},'exp')">${d[2]}<div class="cap">${d[0]}</div></div>`).join("")+`<div class="center r" style="--d:2.2s;bottom:80px;font-size:24px">👆 Nhấn vào thẻ để xem chi tiết</div>`;
+$("#s7").innerHTML=bg("day")+`<div class="r" style="position:absolute;left:0;right:0;top:36px;text-align:center"><h2>🏆 Hạ Long và danh hiệu thế giới</h2></div><div class="tl r" style="--d:.5s"><div class="node" style="left:0%"><b>1994</b><p>UNESCO công nhận Di sản thiên nhiên thế giới lần đầu.</p></div><div class="node" style="left:50%"><b>2000</b><p>Tiếp tục được công nhận về giá trị địa chất, địa mạo.</p></div><div class="node" style="left:100%"><b>2023</b><p>Di sản vịnh Hạ Long – quần đảo Cát Bà được UNESCO công nhận.</p></div></div>`;
+$("#s8").innerHTML=`<div class="bg" style="display:flex"><div style="flex:1;background:linear-gradient(#4fc3f7,#0b4f6c);position:relative;overflow:hidden"><div style="font-size:90px;position:absolute;left:60px;top:200px">🐬</div><div style="font-size:70px;position:absolute;left:300px;top:300px">🐠</div><div style="font-size:60px;position:absolute;left:200px;top:480px">🐢</div><div style="font-size:60px;position:absolute;left:150px;top:90px">☀️</div></div><div style="flex:1;background:linear-gradient(#78909c,#3e3b2e);position:relative;overflow:hidden"><div style="font-size:60px;position:absolute;left:80px;top:220px">🥤</div><div style="font-size:70px;position:absolute;left:260px;top:320px">🛍️</div><div style="font-size:60px;position:absolute;left:150px;top:470px">🥫</div><div style="font-size:60px;position:absolute;left:240px;top:90px">☁️</div></div></div>
+<div class="r" style="position:absolute;left:30px;top:20px;font-size:34px;font-weight:800;text-shadow:0 2px 10px #000">😊 Biển sạch đẹp</div><div class="r" style="--d:.3s;position:absolute;right:30px;top:20px;font-size:34px;font-weight:800;text-shadow:0 2px 10px #000">😢 Biển ô nhiễm</div>
+<div class="panel" style="left:240px;top:430px;width:800px;padding:14px 30px"><h2 style="font-size:36px;text-align:center;margin:0 0 6px" class="r">💚 Chúng ta cùng bảo vệ Hạ Long</h2><div style="columns:2;font-size:25px">${["Không xả rác xuống biển.","Không phá hoại cảnh quan.","Bảo vệ động vật biển.","Du lịch có trách nhiệm."].map((t,i)=>`<div class="r" style="--d:${.8+i*.4}s;margin:5px 0">✅ ${t}</div>`).join("")}</div></div>`;
+$("#s9").innerHTML=bg("day")+`<div class="panel" style="left:190px;top:50px;width:900px;min-height:560px"><h2 style="text-align:center">🎮 Thử thách nhà khám phá nhí</h2><div id="qz"></div></div>`;
+$("#s10").innerHTML=bg("sun",1)+`<div class="center" style="top:90px"><h1 class="cine" style="font-size:66px;letter-spacing:4px">HẠ LONG – NIỀM TỰ HÀO VIỆT NAM!</h1><div class="sub r" style="--d:2s;margin-top:26px;font-size:36px">Thiên nhiên là món quà.<br>Hãy cùng nhau gìn giữ!</div></div><div class="center" style="top:540px"><button class="btn r" style="--d:3s;margin:0 10px" onclick="go(-9)">🔄 KHÁM PHÁ LẠI</button><button class="btn r" style="--d:3.3s;margin:0 10px" onclick="fin()">🏁 KẾT THÚC HÀNH TRÌNH</button></div>`;
+/* ---------- Trắc nghiệm ---------- */
+const Q=[["Vịnh Hạ Long thuộc tỉnh nào?",["Quảng Ninh","Gia Lai","Nghệ An"],0],["Hạ Long nổi tiếng với điều gì?",["Sa mạc cát","Các đảo đá vôi tuyệt đẹp","Những cánh đồng tuyết"],1],["Chúng ta cần làm gì để bảo vệ Hạ Long?",["Vứt rác xuống biển","Bẻ nhũ đá","Giữ gìn vệ sinh môi trường"],2]];
+let qi=0,score=0,lock=false;
+function quiz(){const q=$("#qz");if(qi>=3){q.innerHTML=`<div style="text-align:center;font-size:36px;margin-top:40px">${score==3?"🏆 Xuất sắc!":"🌟 Giỏi lắm!"}<br>Bạn đạt <b style="color:var(--sun)">${score*10}</b>/30 điểm<br><br><button class="btn" onclick="qi=0;score=0;quiz()">Chơi lại</button></div>`;return}
+ q.innerHTML=`<div style="font-size:24px;color:var(--sun)">Câu ${qi+1}/3 · Điểm: ${score*10}</div><div style="font-size:32px;margin:10px 0 16px;font-weight:700">${Q[qi][0]}</div>`+Q[qi][1].map((t,i)=>`<button class="opt" data-i="${i}">${"ABC"[i]}. ${t}</button>`).join("")+`<div id="fb" style="font-size:28px;min-height:36px;text-align:center"></div>`;
+ $$(".opt").forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const ok=+b.dataset.i==Q[qi][2];b.classList.add(ok?"ok":"no");
+  if(ok){score++;sfx(1);$("#fb").textContent="🎉 Chính xác! +10 điểm"}else{sfx(0);$$(".opt")[Q[qi][2]].classList.add("ok");$("#fb").textContent="💡 Chưa đúng, đáp án đúng đã được tô xanh"}
+  setTimeout(()=>{qi++;lock=false;quiz()},1800)})}
+quiz();
+/* ---------- Modal ---------- */
+function modal(i,t){const d=t=="isl"?ISL[i]:EXP[i];$("#mbox").innerHTML=`<div class="big" style="background:linear-gradient(${t=="isl"?"#81d4fa,#26c6da":d[3]})">${t=="isl"?d[3].replace("<svg","<svg style='height:300px'"):d[2]}</div><h3>${d[0]}</h3><p>${d[1]}</p><p style="font-size:18px;opacity:.7;margin-top:10px">(nhấn để đóng)</p>`;$("#modal").classList.add("show")}
+$("#modal").onclick=()=>$("#modal").classList.remove("show");
+/* ---------- Điều hướng ---------- */
+let cur=0;const N=10,sl=$$(".slide");
+function show(n){cur=Math.max(0,Math.min(N-1,n));sl.forEach((s,i)=>s.classList.toggle("active",i==cur));$("#bar i").style.width=(cur+1)*10+"%";$("#cnt").textContent=(cur+1)+"/"+N;$("#modal").classList.remove("show")}
+function go(d){show(cur+d)}
+function fin(){$("#mbox").innerHTML="<div class='big' style='font-size:130px'>🌅🐉</div><h3>Hẹn gặp lại ở Hạ Long!</h3><p>Cảm ơn các nhà khám phá nhí.</p>";$("#modal").classList.add("show")}
+$("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1);
+document.addEventListener("keydown",e=>{if(e.key=="ArrowRight"||e.key==" "){startAudio();go(1)}else if(e.key=="ArrowLeft")go(-1);else if(e.key=="Escape")$("#modal").classList.remove("show")});
+$("#fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.addEventListener("mousemove",e=>{const x=(e.clientX/innerWidth-.5)*2;$$(".layer").forEach(l=>l.style.transform=`translateX(${-x*l.dataset.p}px)`)});
+/* ---------- Co giãn vừa màn hình ---------- */
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);$("#stage").style.transform=`scale(${s}) translate(-50%,-50%)`;$("#stage").style.transformOrigin="0 0";$("#stage").style.left="50%";$("#stage").style.top="50%";$("#stage").style.marginLeft="0"}
+fit();addEventListener("resize",fit);
+/* ---------- Âm thanh (WebAudio) ---------- */
+let ac,mg,on=true,started=false;
+function startAudio(){if(started)return;started=true;try{ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=on?1:0;mg.connect(ac.destination);
+ [196,246.9,293.7,392].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.value=.035;l.frequency.value=.15+i*.07;lg.gain.value=.02;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(mg);o.start();l.start()})}catch(e){}}
+function sfx(ok){if(!ac||!on)return;const n=ac.currentTime;(ok?[523,659,784,1047]:[220,160]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?"triangle":"sawtooth";o.frequency.value=f;g.gain.setValueAtTime(.15,n+i*.12);g.gain.exponentialRampToValueAtTime(.001,n+i*.12+.25);o.connect(g);g.connect(ac.destination);o.start(n+i*.12);o.stop(n+i*.12+.3)})}
+$("#snd").onclick=()=>{startAudio();on=!on;if(mg)mg.gain.value=on?1:0;$("#snd").textContent=on?"🔊":"🔇"};
+show(0);
+</script></body></html>
